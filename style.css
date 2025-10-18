@@ -1,0 +1,143 @@
+/* Import a modern digital font */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap');
+
+/* Whole page setup */
+body {
+  background: radial-gradient(circle at top, #0d0d0d 0%, #1a1a1a 100%);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+  color: #e0e0e0;
+  overflow: hidden;
+}
+
+/* Alarm container box */
+.container {
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  border-radius: 25px !important;
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.15);
+  max-width: 450px;
+  width: 90%;
+  text-align: center;
+  padding: 50px 20px !important;
+  transition: all 0.4s ease;
+}
+
+.container:hover {
+  box-shadow: 0 0 40px rgba(0, 255, 255, 0.35);
+}
+
+/* Time and Date Display */
+#date {
+  font-size: 1.2rem;
+  color: #a0c4ff;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+#time {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 3rem;
+  color: #00ffff;
+  text-shadow: 0 0 15px rgba(0, 255, 255, 0.7), 0 0 30px rgba(0, 255, 255, 0.4);
+  letter-spacing: 4px;
+  margin-bottom: 25px;
+  transition: all 0.3s ease;
+}
+
+#time:hover {
+  color: #0affff;
+  text-shadow: 0 0 20px rgba(0, 255, 255, 0.9), 0 0 40px rgba(0, 255, 255, 0.6);
+}
+
+/* Alarm setting row */
+ul.list-inline {
+  margin-bottom: 25px;
+}
+
+ul.list-inline p {
+  font-weight: 500;
+  color: #b0bec5;
+  margin-right: 10px;
+  display: inline-block;
+}
+
+/* Dropdown styling */
+select {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  background-color: rgba(0, 0, 0, 0.5);
+  color: #00ffff;
+  font-size: 1rem;
+  font-family: 'Orbitron', sans-serif;
+  margin: 0 4px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+select:hover,
+select:focus {
+  background-color: rgba(0, 255, 255, 0.1);
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
+}
+
+/* Buttons */
+button {
+  margin: 0 10px;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  border-radius: 8px;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  padding: 8px 18px;
+}
+
+/* Start button with neon green glow */
+#start {
+  border-color: #00e676;
+  color: #00e676;
+}
+
+#start:hover {
+  background-color: #00e676;
+  color: #111;
+  box-shadow: 0 0 20px #00e676;
+}
+
+/* Cancel button with neon red glow */
+#cancel {
+  border-color: #ff1744;
+  color: #ff1744;
+}
+
+#cancel:hover {
+  background-color: #ff1744;
+  color: #fff;
+  box-shadow: 0 0 20px #ff1744;
+}
+
+/* Animation for smooth fade-in */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#date, #time, ul, button {
+  animation: fadeIn 1s ease;
+}
+
+/* Optional floating animation for the whole container */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.container {
+  animation: float 6s ease-in-out infinite;
+}
